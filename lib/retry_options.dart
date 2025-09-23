@@ -2,7 +2,7 @@ class RetryOptions {
   int maxRetryTime;
   int minRetryTime;
   int maxRetry;
-  Future Function()? limitReachedCallback;
+  Future Function(Object? error)? limitReachedCallback;
 
   RetryOptions({
     this.maxRetryTime = 5000,

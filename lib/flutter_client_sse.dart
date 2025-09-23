@@ -35,6 +35,7 @@ class SSEClient {
     Map<String, dynamic>? body,
     required RetryOptions retryOptions,
     required int currentRetry,
+    Object? error,
   }) {
     if (_stopSignal) {
       _log.info('---NO RETRY: STOP SIGNAL RECEIVED---');
@@ -46,7 +47,7 @@ class SSEClient {
 
     if (currentRetry >= retryOptions.maxRetry) {
       _log.info('---MAX RETRY REACHED---');
-      retryOptions.limitReachedCallback?.call();
+      retryOptions.limitReachedCallback?.call(error);
       streamController.close();
       return;
     }
@@ -136,6 +137,7 @@ class SSEClient {
           if (data.statusCode != 200) {
             _log.severe('---ERROR CODE ${data.statusCode}---');
             _retryConnection(
+              error: "Not Found",
               method: method,
               url: url,
               header: header,
@@ -204,6 +206,7 @@ class SSEClient {
                 _log.severe('---ERROR---');
                 _log.severe(e);
                 _retryConnection(
+                  error: e,
                   method: method,
                   url: url,
                   header: header,
@@ -218,6 +221,7 @@ class SSEClient {
           _log.severe('---ERROR---');
           _log.severe(e);
           _retryConnection(
+            error: e,
             method: method,
             url: url,
             header: header,
@@ -231,6 +235,7 @@ class SSEClient {
         _log.severe('---ERROR---');
         _log.severe(e);
         _retryConnection(
+          error: e,
           method: method,
           url: url,
           header: header,
