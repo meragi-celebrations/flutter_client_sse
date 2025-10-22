@@ -39,6 +39,7 @@ class SSEClient {
   }) {
     if (_stopSignal) {
       _log.info('---NO RETRY: STOP SIGNAL RECEIVED---');
+      retryOptions.limitReachedCallback?.call(error);
       streamController.close();
       return;
     }
